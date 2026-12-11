@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10183a">
+<title>Un beso en cada lugar bonito ✈️💋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&family=Parisienne&display=swap">
+<style>
+  /* Nuestra luna de miel: un pase de abordar, un pasaporte de besos por Europa y todo México juntos */
+  :root{
+    --paper:#fffaf3; --ink:#2f2a45; --muted:#776f8c; --rose:#ff9fb8; --wine:#8a3a5c; --cream:#fff1e2;
+    --gold:#ffd58a; --sky:#8ecbff; --teal:#5fd3c0; --red:#e2486e; --green:#3ea56b; --line:rgba(255,255,255,.16);
+    --display:"Cormorant Garamond",Georgia,serif; --body:Montserrat,"Segoe UI",Arial,sans-serif; --hand:Parisienne,"Brush Script MT",cursive;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;color:var(--cream);font-family:var(--body);overflow-x:hidden;
+    background:radial-gradient(80% 45% at 50% 0%,#2c5d93 0%,transparent 70%),linear-gradient(180deg,#1b2a5c 0%,#1d1844 50%,#10183a 100%) fixed;background-color:#1b2a5c}
+  body.locked{overflow:hidden}
+  button{font:inherit;cursor:pointer;color:inherit}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  #sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .floaty{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:150}
+  .heartp{position:absolute;bottom:-30px;font-size:var(--s,18px);animation:up var(--t,6s) ease-in forwards}
+  @keyframes up{to{transform:translate3d(var(--dx,0),-115vh,0) rotate(20deg);opacity:0}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}}
+
+  /* ───────── apertura: pase de abordar ───────── */
+  .intro{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;text-align:center;
+    background:radial-gradient(70% 50% at 50% 30%,#2c4f8a 0%,transparent 70%),linear-gradient(180deg,#16204a,#0c1230);transition:opacity 1.1s ease,visibility 1.1s}
+  .intro.gone{opacity:0;visibility:hidden}
+  .intro .to{font-family:var(--hand);font-size:clamp(2rem,8vw,2.8rem);color:var(--gold);line-height:1.1;margin-bottom:18px;text-shadow:0 0 26px #ffd58a55}
+  .intro .hint{margin-top:18px;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
+  .pass{display:flex;width:min(440px,92vw);margin:0 auto;filter:drop-shadow(0 26px 50px #0008);text-align:left}
+  .pass .main{flex:1;min-width:0;background:var(--paper);color:var(--ink);border-radius:16px 0 0 16px;padding:18px 18px 16px;position:relative}
+  .pass .main:after{content:"";position:absolute;right:-1px;top:10px;bottom:10px;border-right:2px dashed #cfc3b8}
+  .pass .air{display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:.6rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+  .pass .route{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+  .pass .route b{font-family:var(--display);font-size:2.3rem;line-height:1;color:var(--ink)}
+  .pass .route small{display:block;font-size:.55rem;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .pass .route i{font-style:normal;font-size:1.4rem;flex:1;text-align:center;border-bottom:2px dotted #cfc3b8;line-height:1.4}
+  .pass dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin:14px 0 0}
+  .pass dt{font-size:.5rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .pass dd{margin:2px 0 0;font-size:.78rem;font-weight:700;color:var(--ink)}
+  .stub{width:clamp(64px,18vw,92px);flex:none;border:0;padding:12px 8px;border-radius:0 16px 16px 0;background:linear-gradient(180deg,#ff9fb8,#e2486e);color:#fff;display:grid;place-items:center;gap:6px;
+    transition:transform 1s cubic-bezier(.4,0,.2,1),opacity 1s;transform-origin:left bottom}
+  .stub b{writing-mode:vertical-rl;rotate:180deg;font-size:.66rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+  .stub span{font-size:1.6rem}
+  .stub:not(.torn){animation:nudge 2.4s ease-in-out infinite}
+  @keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateX(6px) rotate(3deg)}}
+  .stub.torn{transform:translate(60px,90px) rotate(28deg);opacity:0}
+  .plane{position:fixed;left:-80px;top:40%;font-size:3rem;z-index:130;pointer-events:none;opacity:0}
+  .plane.go{animation:fly 2.2s cubic-bezier(.5,0,.5,1) forwards}
+  @keyframes fly{0%{opacity:1;transform:translate(0,40px) rotate(8deg)}100%{opacity:1;transform:translate(calc(100vw + 160px),-200px) rotate(-12deg)}}
+  .skip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px));border:1px solid var(--line);background:#ffffff0d;border-radius:999px;padding:8px 14px;font-size:.7rem;font-weight:700;letter-spacing:.1em;color:#cfd8f0}
+
+  /* ───────── página ───────── */
+  .wrap{width:min(760px,100%);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+  header{padding-block:56px 10px;text-align:center}
+  .date{display:inline-block;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#ffffff12;color:var(--sky);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  header .big{font-size:3.4rem;margin-top:22px;letter-spacing:.1em}
+  header h1{font-size:clamp(2.8rem,10vw,5rem);line-height:.95;letter-spacing:-.03em;color:#fff6ea;margin-top:8px}
+  header h1 em{display:block;font-family:var(--hand);font-style:normal;font-weight:400;font-size:.55em;color:var(--rose);letter-spacing:0;margin-top:8px}
+  .lead{color:#e1e4f6;line-height:1.8;font-size:clamp(1rem,2.2vw,1.1rem);max-width:54ch;margin:16px auto 0}
+  .lead q{font-family:var(--display);font-style:italic;font-size:1.15em;color:#fff}
+
+  .ch{padding-block:34px}
+  .card{position:relative;border:1px solid var(--line);border-radius:30px;background:linear-gradient(155deg,#ffffff14,#ffffff06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:clamp(22px,5vw,42px);box-shadow:0 30px 80px #0005;overflow:hidden}
+  .tag{display:inline-flex;gap:8px;align-items:center;color:var(--sky);font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+  .tag span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sky);color:#102040;font-size:.72rem;letter-spacing:0}
+  .ch h2{font-size:clamp(2rem,6vw,3rem);line-height:1.04;margin-top:10px;color:#fff6ea}
+  .ch p.sub{color:#d9def2;line-height:1.75;margin:10px 0 0;max-width:54ch}
+
+  /* barra de vuelo */
+  .flight{position:relative;height:40px;margin:22px 6px 4px}
+  .flight:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #ffffff40}
+  .flight .done{position:absolute;left:0;top:50%;height:2px;translate:0 -1px;width:var(--p,0%);background:linear-gradient(90deg,var(--sky),var(--rose));transition:width .8s ease}
+  .flight .pl{position:absolute;top:50%;left:var(--p,0%);translate:-50% -55%;font-size:1.6rem;transition:left .8s ease}
+  .count{display:flex;justify-content:space-between;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b9c3e6}
+  .count b{color:var(--rose)}
+
+  /* 1 · pasaporte de besos */
+  .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
+  .stamp{position:relative;border:0;text-align:left;border-radius:16px;padding:14px 14px 44px;min-height:140px;background:var(--paper);color:var(--ink);box-shadow:0 12px 26px #0005;
+    transition:transform .25s;display:flex;flex-direction:column;gap:2px;overflow:hidden;transform:rotate(var(--r,0deg))}
+  .stamp:hover{transform:rotate(0) translateY(-3px)}
+  .stamp .fl{font-size:1.7rem;line-height:1}
+  .stamp b{font-family:var(--display);font-size:1.35rem;line-height:1.05;margin-top:6px}
+  .stamp small{font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .stamp .kiss{position:absolute;right:8px;bottom:6px;font-size:2.4rem;opacity:0;transform:scale(2.2) rotate(-25deg);transition:opacity .25s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+  .stamp.on .kiss{opacity:.92;transform:scale(1) rotate(-14deg)}
+  .stamp.on{background:linear-gradient(160deg,#fffaf3 60%,#ffe1ea)}
+  .stamp.on:after{content:"BESADO";position:absolute;left:10px;bottom:10px;font-size:.52rem;font-weight:800;letter-spacing:.2em;color:var(--red);border:2px solid var(--red);border-radius:6px;padding:3px 6px;rotate:-6deg;opacity:.8}
+  .kbox{margin-top:18px;padding:20px 22px;border-radius:22px;background:#ff9fb814;border:1px solid #ff9fb844;text-align:center;min-height:8.6em}
+  .kbox b{display:block;font-family:var(--hand);font-weight:400;font-size:2rem;color:var(--gold);line-height:1.2}
+  .kbox p{margin:8px auto 0;max-width:48ch;line-height:1.75;color:#f3eefb}
+  .kbox.pop{animation:rise .5s ease both}
+
+  /* 2 · México */
+  .mx{background:radial-gradient(70% 60% at 100% 0%,#3ea56b2a,transparent 70%),radial-gradient(60% 60% at 0% 100%,#e2486e22,transparent 70%),linear-gradient(155deg,#ffffff14,#ffffff06)}
+  .mx .tag{color:#9be3b5}.mx .tag span{background:#9be3b5}
+  .first{display:flex;gap:14px;align-items:center;margin-top:20px;padding:16px 18px;border-radius:20px;background:linear-gradient(120deg,#ffd58a,#ff9fb8);color:#3a2438}
+  .first i{font-style:normal;font-size:2rem}
+  .first b{display:block;font-family:var(--display);font-size:1.4rem;line-height:1.1}
+  .first small{display:block;line-height:1.55;font-size:.84rem;margin-top:3px}
+  .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:16px}
+  .spot{border:1px solid var(--line);border-radius:16px;background:#ffffff0c;padding:12px 14px;text-align:left;display:flex;gap:10px;align-items:flex-start;transition:background .3s,border-color .3s}
+  .spot i{font-style:normal;font-size:1.5rem;line-height:1.2}
+  .spot b{display:block;font-size:.86rem;color:#fff}
+  .spot small{display:block;color:#c9cfe8;font-size:.76rem;line-height:1.5;margin-top:2px}
+  .spot.on{background:#3ea56b22;border-color:#9be3b588}
+  .states{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+  .st{border:1px solid #ffffff2a;background:#ffffff0a;border-radius:999px;padding:7px 11px;font-size:.72rem;font-weight:600;color:#dfe4f7;transition:.25s}
+  .st.on{background:linear-gradient(120deg,#3ea56b,#2f8a77);border-color:transparent;color:#fff;box-shadow:0 6px 14px #3ea56b44}
+  .st.on:before{content:"💚 "}
+  .mxbar{margin-top:16px;height:12px;border-radius:999px;background:#ffffff14;overflow:hidden;display:flex}
+  .mxbar span{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,#3ea56b,#fff 50%,#e2486e);transition:width .6s ease}
+  .mxcnt{margin-top:8px;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c9e9d4}
+
+  /* 3 · carta */
+  .letter{margin-top:22px;background:var(--paper);color:var(--ink);border-radius:8px;padding:clamp(24px,6vw,46px);box-shadow:0 24px 60px #0007;
+    background-image:repeating-linear-gradient(transparent 0 31px,#e7e3f0 31px 32px);background-position:0 20px;position:relative}
+  .letter:after{content:"✈";position:absolute;right:18px;top:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#a8dcff,#2b6fa8 70%);color:#fff;font-size:1.3rem;box-shadow:0 4px 10px #0004;transform:rotate(-8deg)}
+  .letter .to{font-family:var(--hand);font-size:2.2rem;color:var(--wine);margin:0 0 6px;padding-right:50px}
+  .letter p{margin:0 0 16px;line-height:2}
+  .letter strong{color:var(--wine)}
+  .letter .sign{font-family:var(--hand);font-size:1.9rem;color:var(--wine);text-align:right;margin:0;line-height:1.3}
+
+  /* 4 · el boleto */
+  .ticket{margin:22px auto 0;max-width:520px;background:var(--paper);color:var(--ink);border-radius:18px;padding:24px 24px 20px;position:relative;text-align:center;
+    box-shadow:0 24px 60px #0007;background-image:radial-gradient(circle at 0 50%,#1d1844 14px,transparent 15px),radial-gradient(circle at 100% 50%,#1d1844 14px,transparent 15px)}
+  .ticket small{font-size:.6rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .ticket h3{font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.12;margin-top:8px}
+  .ticket p{margin:10px auto 0;line-height:1.7;max-width:40ch;color:#4c4560}
+  .ticket .valid{display:inline-block;margin-top:14px;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);border:2px solid var(--red);border-radius:8px;padding:6px 10px;rotate:-3deg}
+  .btn{border:0;border-radius:999px;padding:14px 26px;font-weight:700;color:#1d2340;background:linear-gradient(120deg,var(--sky),var(--rose));box-shadow:0 14px 34px #8ecbff40;transition:transform .2s;margin-top:20px}
+  .btn:active{transform:scale(.96)}
+  .btn[disabled]{opacity:.9;cursor:default}
+  .center{text-align:center}
+
+  .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:160;padding:12px 18px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:.85rem;box-shadow:0 14px 34px #0006;opacity:0;transform:translateY(20px);transition:.35s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+  .toast.on{opacity:1;transform:none}
+  footer{text-align:center;padding-block:20px 70px;color:#b3bbdc;font-size:.8rem}
+  footer .h{font-family:var(--hand);font-size:1.7rem;color:var(--rose);display:block;margin-bottom:4px}
+  footer a{color:var(--sky)}
+  @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="floaty" id="floaty" aria-hidden="true"></div>
+<div class="plane" id="plane" aria-hidden="true">✈️</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ───────── apertura ───────── -->
+<div class="intro" id="intro" role="dialog" aria-label="Tu pase de abordar">
+  <button class="skip" id="skip" type="button">Saltar ›</button>
+  <div>
+    <div class="to">Tu pase de abordar, amor</div>
+    <div class="pass">
+      <div class="main">
+        <div class="air"><span>Aerolínea Corazón de Melón</span><span>✈ Vuelo 1310</span></div>
+        <div class="route">
+          <div><b>MEX</b><small>Tú y yo</small></div><i>✈️</i><div style="text-align:right"><b>EUR</b><small>Y de regreso</small></div>
+        </div>
+        <dl>
+          <div><dt>Pasajera</dt><dd>Osma</dd></div>
+          <div><dt>Pasajero</dt><dd>Gabriel</dd></div>
+          <div><dt>Asiento</dt><dd>Junto a ti</dd></div>
+          <div><dt>Clase</dt><dd>Luna de miel</dd></div>
+          <div><dt>Equipaje</dt><dd>Puros besos</dd></div>
+          <div><dt>Regreso</dt><dd>Nunca 💗</dd></div>
+        </dl>
+      </div>
+      <button class="stub" id="stub" type="button" aria-label="Cortar el boleto y abordar"><span>💋</span><b>Abordar</b></button>
+    </div>
+    <div class="hint">Toca el talón rosa para abordar ✈️</div>
+  </div>
+</div>
+
+<header class="wrap">
+  <span class="date">Una cartita más · por nuestro segundo mes</span>
+  <div class="big" aria-hidden="true">🇪🇺 ✈️ 🇲🇽</div>
+  <h1>Un beso en cada lugar bonito<em>nuestra luna de miel</em></h1>
+  <p class="lead">Me dijiste que de luna de miel te gustaría que nos fuéramos de viaje a Europa y que <q>nos diéramos un beso en cada lugar bonito</q>. Y que también recorriéramos todo México juntos. Desde entonces no dejo de imaginarlo, así que lo dejé por escrito para que sea una promesa.</p>
+</header>
+
+<main>
+  <section class="ch wrap">
+    <div class="card">
+      <span class="tag"><span>1</span>Europa</span>
+      <h2>Nuestro pasaporte de besos</h2>
+      <p class="sub">Cada lugar bonito tiene un beso apartado. Toca cada sello para dártelo.</p>
+      <div class="flight" id="flight"><span class="done"></span><span class="pl">✈️</span></div>
+      <div class="count"><span>Salida: tú y yo</span><span><b id="kc">0</b> de <span id="kt">9</span> besos</span></div>
+      <div class="stamps" id="stamps"></div>
+      <div class="kbox" id="kbox" aria-live="polite"><b>¿Por dónde empezamos?</b><p>Elige un lugar bonito y ahí te doy el primer beso 💋</p></div>
+    </div>
+  </section>
+
+  <section class="ch wrap">
+    <div class="card mx">
+      <span class="tag"><span>2</span>México</span>
+      <h2>Y todo México, juntos</h2>
+      <p class="sub">Europa es la luna de miel. Pero nuestro país lo vamos a recorrer completito, de Chihuahua a Yucatán, de Baja California a Chiapas.</p>
+      <div class="first"><i>📍</i><span><b>Primera parada: donde por fin nos veamos</b><small>Antes que cualquier país, el lugar más bonito de todos va a ser donde te abrace por primera vez. Ciudad Juárez o Tlaxcala, ahí empieza nuestro viaje.</small></span></div>
+      <div class="spots" id="spots"></div>
+      <p class="sub" style="margin-top:24px">Y los 32 estados. Toca cada uno y lo marcamos como “lo vamos a conocer juntos”.</p>
+      <div class="states" id="states"></div>
+      <div class="mxbar"><span id="mxbar"></span></div>
+      <p class="mxcnt" id="mxcnt">0 de 32 estados</p>
+    </div>
+  </section>
+
+  <section class="ch wrap">
+    <div class="card">
+      <span class="tag"><span>3</span>La cartita</span>
+      <h2>Te lo prometo</h2>
+      <article class="letter">
+        <p class="to">Mi amor:</p>
+        <p>Cuando me contaste cómo te imaginabas nuestra luna de miel, sonreí como tonto. Europa, tú y yo, y <strong>un beso en cada lugar bonito.</strong> Me pareció la idea más tierna del mundo, y la más tuya.</p>
+        <p>Así que ya lo imaginé: un beso frente a la Torre Eiffel cuando se ilumine, otro en una góndola en Venecia, otro con el atardecer de Santorini… y tantos más que nos vamos a perder la cuenta. Porque si es contigo, todos los lugares van a ser bonitos.</p>
+        <p>Y antes, o después, o en medio, vamos a recorrer todo México juntos. Los cenotes, las playas, los pueblitos, la comida de cada lugar. Quiero conocer cada rincón de este país contigo de la mano.</p>
+        <p>Hoy estamos lejos, a 1,602 kilómetros, y todavía no nos hemos visto. Pero cada kilómetro que hoy nos separa, algún día lo vamos a recorrer juntos. <strong>Te lo prometo.</strong></p>
+        <p class="sign">Tu compañero de viaje para toda la vida,<br>Gabriel 🤍</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ch wrap">
+    <div class="card center">
+      <span class="tag"><span>4</span>Tu boleto</span>
+      <div class="ticket">
+        <small>Vale oficial · intransferible</small>
+        <h3>Vale por una luna de miel en Europa y un viaje por todo México</h3>
+        <p>Con un beso en cada lugar bonito, sin límite de besos. Incluye fotos juntos, comida rica y un compañero de viaje que te ama.</p>
+        <span class="valid">Válido para toda la vida</span>
+      </div>
+      <button class="btn" id="accept" type="button">Acepto el viaje ✈️💋</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="h">un beso en cada lugar bonito</span>
+  Hecho para ti por nuestro segundo mes, diciembre de 2026.<br><a href="../segundo-mes/index.html">← La carta del segundo mes</a> · <a href="../../index.html">Volver al álbum</a>
+</footer>
+
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $=id=>document.getElementById(id);
+  const dpr=Math.min(devicePixelRatio||1,2);
+  const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+  const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400);}
+  function hearts(n=14,set=['💋','💗','✈️','✨','🤍']){if(reduce)return;const box=$('floaty');for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heartp';h.textContent=set[i%set.length];
+    h.style.left=Math.random()*100+'vw';h.style.setProperty('--t',(4+Math.random()*3)+'s');h.style.setProperty('--dx',(Math.random()*120-60)+'px');h.style.setProperty('--s',(14+Math.random()*18)+'px');h.style.animationDelay=Math.random()+'s';box.appendChild(h);setTimeout(()=>h.remove(),9000);}}
+
+  /* cielo */
+  const c=$('sky'),x=c.getContext('2d');let stars=[];
+  function size(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+    stars=Array.from({length:Math.round(innerWidth*innerHeight/6000)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:(Math.random()*1.2+.3)*dpr,p:Math.random()*6.3,s:.4+Math.random()*1.4}));}
+  function draw(t){x.clearRect(0,0,c.width,c.height);for(const s of stars){x.globalAlpha=reduce?.5:.2+.45*Math.abs(Math.sin(s.p+t/1200*s.s));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill();}if(!reduce)requestAnimationFrame(draw);}
+  size();addEventListener('resize',size);requestAnimationFrame(draw);
+
+  /* apertura */
+  let boarded=false;
+  function enter(){$('intro').classList.add('gone');document.body.classList.remove('locked');setTimeout(()=>{$('intro').hidden=true;},1200);hearts(22);toast('¡Bienvenida a bordo, amor! ✈️');}
+  $('stub').addEventListener('click',()=>{if(boarded)return;boarded=true;$('stub').classList.add('torn');vib([20,40,20]);
+    if(!reduce)$('plane').classList.add('go');setTimeout(enter,reduce?200:1700);});
+  $('skip').addEventListener('click',()=>{boarded=true;enter();});
+
+  /* 1 · Europa */
+  const places=[
+    {f:'🇫🇷',c:'París',p:'Francia',t:'Bajo la Torre Eiffel',m:'Cuando se encienda la torre en la noche y empiece a brillar, ahí te doy el primer beso. El más de película de todos.'},
+    {f:'🇮🇹',c:'Venecia',p:'Italia',t:'En una góndola',m:'Despacito por los canales, tú recargada en mí, y un beso justo cuando pasemos debajo de un puente.'},
+    {f:'🇬🇷',c:'Santorini',p:'Grecia',t:'Con el atardecer',m:'Casitas blancas, cúpulas azules y el sol metiéndose en el mar. Un beso que dure lo que dura el atardecer.'},
+    {f:'🇮🇹',c:'Roma',p:'Italia',t:'En la Fontana di Trevi',m:'Dicen que si tiras una moneda, regresas. Yo tiro una para volver contigo y te doy un beso para que se cumpla.'},
+    {f:'🇪🇸',c:'Barcelona',p:'España',t:'Frente a la Sagrada Familia',m:'Un lugar que lleva más de cien años construyéndose, como lo nuestro: poquito a poquito y cada vez más bonito.'},
+    {f:'🇨🇿',c:'Praga',p:'Chequia',t:'En el Puente de Carlos',m:'Al amanecer, cuando todavía no hay nadie y la ciudad parece de cuento. Solo tú, yo y un beso.'},
+    {f:'🇳🇱',c:'Ámsterdam',p:'Países Bajos',t:'Entre canales y bicis',m:'Paseando en bici entre tulipanes. Me paro, te alcanzo y te robo un beso a la orilla de un canal.'},
+    {f:'🇨🇭',c:'Los Alpes',p:'Suiza',t:'En la nieve',m:'Con frío, abrazaditos y un chocolate caliente. Un beso para calentarnos las manos y el corazón.'},
+    {f:'🇵🇹',c:'Lisboa',p:'Portugal',t:'En un mirador',m:'Subimos en el tranvía amarillo hasta el mirador más alto, y desde ahí, con toda la ciudad a nuestros pies, te beso.'}
+  ];
+  const saved=store.get('lm_besos')||[];
+  const sw=$('stamps');let kisses=0;$('kt').textContent=places.length;
+  function setFlight(){const p=kisses/places.length*100;$('flight').style.setProperty('--p',p+'%');$('kc').textContent=kisses;}
+  places.forEach((pl,i)=>{const b=document.createElement('button');b.type='button';b.className='stamp';b.style.setProperty('--r',((i%3)-1)*1.2+'deg');
+    b.innerHTML='<span class="fl"></span><b></b><small></small><span class="kiss" aria-hidden="true">💋</span>';
+    b.querySelector('.fl').textContent=pl.f;b.querySelector('b').textContent=pl.c;b.querySelector('small').textContent=pl.t;b.setAttribute('aria-label','Beso en '+pl.c+': '+pl.t);
+    if(saved.includes(i)){b.classList.add('on');kisses++;}
+    b.addEventListener('click',()=>{const first=!b.classList.contains('on');b.classList.add('on');
+      const k=$('kbox');k.innerHTML='<b></b><p></p>';k.querySelector('b').textContent=pl.f+' '+pl.c+' · '+pl.t;k.querySelector('p').textContent=pl.m;k.classList.remove('pop');void k.offsetWidth;k.classList.add('pop');vib(15);
+      if(first){kisses++;const s=store.get('lm_besos')||[];if(!s.includes(i))s.push(i);store.set('lm_besos',s);setFlight();hearts(6,['💋','💗']);
+        if(kisses===places.length){setTimeout(()=>{hearts(30);toast('¡Pasaporte completo! Y luego volvemos por más besos 💋');},500);}}});
+    sw.appendChild(b);});
+  setFlight();
+
+  /* 2 · México */
+  const spots=[
+    ['🏜️','Barrancas del Cobre, Chihuahua','En el tren Chepe, viendo barrancas más grandes que el Gran Cañón.'],
+    ['🌋','Tlaxcala, que es de los dos','Los dos hemos vivido ahí, pero nunca la hemos caminado juntos. Esta vez sí, de la mano, y de ahí a Puebla por cemitas y mole.'],
+    ['🏙️','Ciudad de México','Chapultepec, Coyoacán y unos tacos al pastor a medianoche.'],
+    ['🎨','Guanajuato','El Callejón del Beso. Ese sí o sí: allá hay que darnos uno.'],
+    ['🌮','Oaxaca','Mole negro, tlayudas, Hierve el Agua y su Guelaguetza.'],
+    ['💧','Yucatán','Nadar juntos en un cenote y caminar por Mérida de noche.'],
+    ['🏝️','Bacalar, Quintana Roo','La laguna de los siete colores, y tú en medio.'],
+    ['🌿','Chiapas','El Cañón del Sumidero y las cascadas de Agua Azul.'],
+    ['🐋','Baja California Sur','Ver ballenas, y el Arco de Cabo San Lucas al atardecer.'],
+    ['🎶','Jalisco','Mariachi en Guadalajara y los atardeceres de Puerto Vallarta.']
+  ];
+  const sp=$('spots');
+  spots.forEach(([e,t,d])=>{const b=document.createElement('button');b.type='button';b.className='spot';b.innerHTML='<i></i><span><b></b><small></small></span>';
+    b.querySelector('i').textContent=e;b.querySelector('b').textContent=t;b.querySelector('small').textContent=d;
+    b.addEventListener('click',()=>{b.classList.toggle('on');vib(8);if(b.classList.contains('on')&&t.startsWith('Guanajuato'))toast('El Callejón del Beso: beso obligatorio 💋');});
+    sp.appendChild(b);});
+  const estados=['Aguascalientes','Baja California','Baja California Sur','Campeche','Chiapas','Chihuahua','Ciudad de México','Coahuila','Colima','Durango','Estado de México','Guanajuato','Guerrero','Hidalgo','Jalisco','Michoacán','Morelos','Nayarit','Nuevo León','Oaxaca','Puebla','Querétaro','Quintana Roo','San Luis Potosí','Sinaloa','Sonora','Tabasco','Tamaulipas','Tlaxcala','Veracruz','Yucatán','Zacatecas'];
+  const savedSt=store.get('lm_estados')||[];let marked=0;const stw=$('states');
+  function mxUpd(){$('mxbar').style.setProperty('--p',(marked/32*100)+'%');$('mxcnt').textContent=marked+' de 32 estados';}
+  estados.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='st';b.textContent=n;b.setAttribute('aria-pressed','false');
+    if(savedSt.includes(n)){b.classList.add('on');b.setAttribute('aria-pressed','true');marked++;}
+    b.addEventListener('click',()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);marked+=on?1:-1;vib(8);
+      let s=store.get('lm_estados')||[];s=on?[...new Set([...s,n])]:s.filter(v=>v!==n);store.set('lm_estados',s);mxUpd();
+      if(on&&marked===32){hearts(30,['🇲🇽','💚','🤍','❤️','💋']);toast('¡Todo México! Lo vamos a recorrer juntos 🇲🇽');}});
+    stw.appendChild(b);});
+  mxUpd();
+
+  /* 4 · boleto */
+  $('accept').addEventListener('click',e=>{const b=e.currentTarget;b.textContent='Viaje aceptado ✈️💗';b.disabled=true;vib([30,60,30]);hearts(34);
+    if(!reduce){const p=$('plane');p.classList.remove('go');void p.offsetWidth;p.classList.add('go');}
+    toast('Trato hecho: un beso en cada lugar bonito 💋');});
+})();
+</script>
+</body>
+</html>

@@ -58,7 +58,14 @@
   .t13.m1{border-color:#ff98b366;background:radial-gradient(70% 90% at 15% 50%,#ff98b330,transparent 60%),radial-gradient(50% 60% at 95% 0%,#ffd77a22,transparent 70%),linear-gradient(135deg,#2e1d5c,#160f3a)}
   .t13.m1 .num{padding-right:.1em}
   .t13.m1 .num small{display:block;font-family:var(--hand);font-weight:400;font-size:.26em;line-height:1;color:var(--rose);text-align:center;margin-top:.15em;text-shadow:0 0 20px #ff98b3aa}
-  @media (max-width:640px){.t13{grid-template-columns:1fr}.t13 .num{font-size:9rem}}
+  .t13.m2{border-color:#ffd77a88;box-shadow:0 30px 90px #0008,0 0 0 1px #ffd77a22,0 0 60px #ff98b322}
+  .t13 .gift-badge{position:absolute;right:18px;top:18px;z-index:2;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#e2486e;padding:8px 12px;border-radius:999px;box-shadow:0 8px 20px #e2486e66;animation:pulse 2s ease-in-out infinite}
+  .t13 p.surprise{margin-top:18px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,#e2486e33,#ffd77a22);border:1px solid #ff98b366;color:#fff3f6;max-width:52ch}
+  .t13 p.surprise b{color:#fff}
+  .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .ctas .cta{margin-top:0}
+  .cta.alt{background:linear-gradient(120deg,#8ecbff,#ff98b3);box-shadow:0 14px 34px #8ecbff40}
+  @media (max-width:640px){.t13{grid-template-columns:1fr}.t13 .num{font-size:9rem}.t13 .gift-badge{position:static;justify-self:start}}
 
   /* línea del tiempo */
   .album{padding-block:50px 40px}
@@ -127,11 +134,30 @@
   <p class="intro">Aquí guardé cada página que te he hecho, en orden, desde la primera cartita de girasoles hasta la de hoy. Para que cuando quieras volver a alguna, esté todo en un mismo lugar.</p>
   <div class="stats">
     <div class="stat"><strong id="days">14</strong><span>días de novios</span></div>
-    <div class="stat"><strong>11</strong><span>cartitas guardadas</span></div>
-    <div class="stat"><strong id="mes">4</strong><span id="meslabel">días para el primer mes</span></div>
+    <div class="stat"><strong>13</strong><span>cartitas guardadas</span></div>
+    <div class="stat"><strong id="mes">2</strong><span id="meslabel">días para el segundo mes</span></div>
     <div class="stat"><strong>13·10</strong><span>donde empezó todo</span></div>
   </div>
 </header>
+
+<section class="wrap thirteen" aria-labelledby="t2m">
+  <div class="t13 m1 m2">
+    <span class="gift-badge">🎁 Domingo: ¡sorpresa!</span>
+    <div class="num" aria-hidden="true">2<small>meses</small></div>
+    <div>
+      <span class="eyebrow">Dos lunas llenas juntos</span>
+      <h2 id="t2m">Nuestro segundo mes</h2>
+      <span class="when">Domingo 13 de diciembre de 2026</span>
+      <blockquote>“Feliz segundo mes, amorcito de mi vida.”<span>Te amo, corazón de melón</span></blockquote>
+      <p class="surprise"><b>🎁 Y este domingo te tengo una sorpresa.</b> No es la cartita: es algo más, y lo preparé con todo mi amor para nuestros dos meses.</p>
+      <p class="small">Además te dejé una cartita más con tu sueño de luna de miel: Europa con un beso en cada lugar bonito, y todo México juntos.</p>
+      <div class="ctas">
+        <a class="cta" href="cartas/segundo-mes/index.html">Abrir la carta del segundo mes →</a>
+        <a class="cta alt" href="cartas/luna-de-miel/index.html">✈️ Un beso en cada lugar bonito</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="wrap thirteen" aria-labelledby="t1m">
   <div class="t13 m1">
@@ -330,6 +356,36 @@
         <span class="open">Abrir cartita →</span>
       </a>
     </div>
+
+    <div class="item" style="--c:#ffd77a">
+      <span class="node"></span>
+      <div class="date"><small>Cartita 12 · ★ Segundo mes</small>13 de diciembre</div>
+      <a class="letter" href="cartas/segundo-mes/index.html" style="--c:#ffd77a;--r:-1deg;--g:linear-gradient(135deg,#5a3d86,#2a1f45 55%,#e2486e 150%);--deep:#8a3a5c">
+        <span class="new" data-date="2026-12-13">Nueva</span>
+        <div class="cover" style="color:#ffe8b5"><span>🌕🌕</span><span class="tag">Segundo mes</span></div>
+        <div class="body">
+          <h3>Feliz segundo mes, amorcito de mi vida</h3>
+          <p>Dos lunas llenas que se juntan, una cajita con la sorpresa del domingo, seis cositas que guardo de estos dos meses y la carta de nuestro segundo mes.</p>
+          <div class="chips"><span>🎁 Sorpresa el domingo</span><span>Dos lunas</span><span>Te amo</span></div>
+        </div>
+        <span class="open">Abrir cartita →</span>
+      </a>
+    </div>
+
+    <div class="item" style="--c:#8ecbff">
+      <span class="node"></span>
+      <div class="date"><small>Cartita 13 · Nuestro sueño</small>13 de diciembre</div>
+      <a class="letter" href="cartas/luna-de-miel/index.html" style="--c:#8ecbff;--r:.9deg;--g:linear-gradient(135deg,#2c5d93,#1d1844 60%,#ff9fb8 150%);--deep:#2b6fa8">
+        <span class="new" data-date="2026-12-13">Nueva</span>
+        <div class="cover" style="color:#e3f2ff"><span>✈️💋</span><span class="tag">Luna de miel</span></div>
+        <div class="body">
+          <h3>Un beso en cada lugar bonito</h3>
+          <p>Tu pase de abordar, un pasaporte de besos por Europa (París, Venecia, Santorini…), todo México juntos estado por estado y un vale para toda la vida.</p>
+          <div class="chips"><span>Europa</span><span>Todo México</span><span>Un beso en cada lugar</span></div>
+        </div>
+        <span class="open">Abrir cartita →</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -351,11 +407,12 @@
   const start=new Date(2026,9,13),today=new Date();today.setHours(0,0,0,0);
   document.getElementById('days').textContent=Math.max(0,Math.round((today-start)/864e5));
 
-  /* cuenta regresiva al primer mes (13 de noviembre de 2026) */
-  const left=Math.round((new Date(2026,10,13)-today)/864e5),mm=document.getElementById('mes'),ml=document.getElementById('meslabel');
-  if(left>0){mm.textContent=left;ml.textContent=left===1?'día para el primer mes':'días para el primer mes';}
-  else if(left===0){mm.textContent='¡Hoy!';ml.textContent='primer mes juntos';}
-  else{mm.textContent='1 mes';ml.textContent='juntos, y contando';}
+  /* cuenta regresiva al siguiente "13" (cada mes juntos) */
+  const ords=['primer','segundo','tercer','cuarto','quinto','sexto','séptimo','octavo','noveno','décimo','undécimo','primer año'];
+  let n=1,next=new Date(2026,10,13);while(next<today){n++;next=new Date(2026,9+n,13);}
+  const left=Math.round((next-today)/864e5),mm=document.getElementById('mes'),ml=document.getElementById('meslabel'),word=ords[Math.min(n,12)-1],suf=n>=12?'':' mes';
+  if(left===0){mm.textContent='¡Hoy!';ml.textContent=word+suf+' juntos'+(n===2?' · 🎁 sorpresa':'');}
+  else{mm.textContent=left;ml.textContent=(left===1?'día':'días')+' para '+(n>=12?'nuestro ':'el ')+word+suf+(n===2?' · 🎁':'');}
 
   /* la etiqueta "Nueva" dice "hoy" solo el día que toca, y se apaga sola a los 3 días */
   document.querySelectorAll('.new[data-date]').forEach(el=>{const [y,m,d]=el.dataset.date.split('-').map(Number),diff=Math.round((today-new Date(y,m-1,d))/864e5);

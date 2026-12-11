@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#140f2c">
+<title>Feliz segundo mes, mi amor 🌕🌕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&family=Parisienne&display=swap">
+<style>
+  /* Nuestro segundo mes: dos lunas que se juntan, una sorpresa para el domingo y la carta */
+  :root{
+    --paper:#fffaf3; --ink:#3a2e48; --muted:#7c7090; --rose:#ff9fb8; --wine:#8a3a5c; --cream:#fff1e2;
+    --gold:#ffd58a; --amber:#ffb26b; --lav:#cdbfff; --red:#e2486e; --glass:rgba(255,255,255,.08); --line:rgba(255,255,255,.16);
+    --display:"Cormorant Garamond",Georgia,serif; --body:Montserrat,"Segoe UI",Arial,sans-serif; --hand:Parisienne,"Brush Script MT",cursive;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;color:var(--cream);font-family:var(--body);overflow-x:hidden;
+    background:radial-gradient(80% 50% at 50% 0%,#5a3d86 0%,transparent 70%),linear-gradient(180deg,#2a1f45 0%,#1b1533 50%,#140f2c 100%) fixed;background-color:#1b1533}
+  body.locked{overflow:hidden}
+  button{font:inherit;cursor:pointer;color:inherit}
+  button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  #sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .floaty{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:150}
+  .heartp{position:absolute;bottom:-30px;font-size:var(--s,18px);animation:up var(--t,6s) ease-in forwards}
+  @keyframes up{to{transform:translate3d(var(--dx,0),-115vh,0) rotate(var(--rot,20deg));opacity:0}}
+  #fx{position:fixed;inset:0;z-index:140;pointer-events:none}
+
+  /* ───────── apertura: dos lunas ───────── */
+  .intro{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;text-align:center;
+    background:radial-gradient(70% 50% at 50% 35%,#40296e 0%,transparent 70%),linear-gradient(180deg,#1d1640,#0e0b22);transition:opacity 1.1s ease,visibility 1.1s}
+  .intro.gone{opacity:0;visibility:hidden}
+  .stage{display:grid;justify-items:center;gap:18px;width:min(460px,100%)}
+  .stage.fade{animation:fadeOut .6s ease forwards}
+  .stage.show{animation:fadeIn .8s ease both}
+  @keyframes fadeOut{to{opacity:0;transform:scale(.95)}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
+  .intro .to{font-family:var(--hand);font-size:clamp(2rem,8vw,2.8rem);color:var(--gold);text-shadow:0 0 26px #ffd58a55;line-height:1.1}
+  .intro .hint{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--lav)}
+  .intro p{margin:0;color:#ddd3ee;line-height:1.7;max-width:34ch}
+  .twins{position:relative;width:min(320px,82vw);height:170px;margin-block:10px}
+  .tm{position:absolute;top:50%;width:120px;height:120px;border-radius:50%;translate:0 -50%;border:0;padding:0;
+    background:radial-gradient(circle at 38% 34%,#fffdf2 0,#ffe8b5 50%,#ffcf8a 100%);box-shadow:0 0 50px #ffe0a0aa,0 0 120px #ffb87855;
+    transition:left 1.4s cubic-bezier(.5,0,.2,1),right 1.4s cubic-bezier(.5,0,.2,1),transform .3s;display:grid;place-items:center;
+    font-family:var(--display);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#8a5a2a}
+  .tm.a{left:0;animation:bob 3s ease-in-out infinite}
+  .tm.b{right:0;animation:bob 3s ease-in-out 1.5s infinite}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+  .twins.join .tm.a{left:calc(50% - 98px)}
+  .twins.join .tm.b{right:calc(50% - 98px)}
+  .twins .hrt{position:absolute;left:50%;top:50%;translate:-50% -50%;font-size:2.6rem;opacity:0;transform:scale(.2);transition:opacity .6s 1.3s,transform .8s cubic-bezier(.3,1.6,.5,1) 1.3s;z-index:2;filter:drop-shadow(0 0 14px #ff6f91)}
+  .twins.join .hrt{opacity:1;transform:scale(1)}
+  .big2{position:relative;font-family:var(--display);font-weight:700;font-size:clamp(8rem,34vw,12rem);line-height:.8;color:var(--gold);text-shadow:0 0 70px #ffd58a88;animation:pop2 1.1s cubic-bezier(.3,1.6,.5,1) both}
+  .big2 span{display:block;text-align:center;margin-top:.25em;line-height:1;font-family:var(--hand);font-weight:400;font-size:.32em;color:var(--rose);text-shadow:0 0 20px #ff9fb8aa}
+  @keyframes pop2{from{transform:scale(.2) rotate(-12deg);opacity:0}}
+  .final h2{font-family:var(--hand);font-weight:400;font-size:clamp(2.6rem,11vw,3.8rem);line-height:1.05;color:#fff6ea;margin:0;animation:fadeIn .9s ease .4s both}
+  .final p{animation:fadeIn .9s ease .7s both}
+  .final .gifthint{display:inline-block;margin-top:2px;padding:9px 16px;border-radius:999px;background:#e2486e;color:#fff;font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 26px #e2486e66;animation:fadeIn .9s ease .9s both,pulse 2s ease-in-out 2s infinite}
+  .final .btn{animation:fadeIn .9s ease 1.1s both}
+  .skip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:max(16px,env(safe-area-inset-top,0px));border:1px solid var(--line);background:#ffffff0d;border-radius:999px;padding:8px 14px;font-size:.7rem;font-weight:700;letter-spacing:.1em;color:#cfc4e8}
+  @keyframes pulse{50%{transform:scale(1.06)}}
+
+  /* ───────── página ───────── */
+  .wrap{width:min(720px,100%);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+  header{padding-block:56px 16px;text-align:center}
+  .date{display:inline-block;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--lav);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  .pair{display:flex;justify-content:center;gap:0;margin:28px auto 10px}
+  .pair i{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffdf2 0,#ffe8b5 50%,#ffcf8a 100%);box-shadow:0 0 40px #ffe0a088}
+  .pair i+i{margin-left:-22px}
+  header h1{font-size:clamp(3rem,11vw,5.4rem);line-height:.92;letter-spacing:-.03em;color:#fff6ea;margin-top:16px}
+  header h1 em{display:block;font-family:var(--hand);font-style:normal;font-weight:400;font-size:.55em;color:var(--rose);letter-spacing:0;margin-top:8px}
+  .lead{color:#e6ddf3;line-height:1.8;font-size:clamp(1rem,2.2vw,1.1rem);max-width:52ch;margin:16px auto 0}
+  .banner{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:22px auto 0;max-width:560px;padding:14px 20px;border-radius:20px;
+    background:linear-gradient(120deg,#e2486e,#ff8a6a);color:#fff;font-weight:700;line-height:1.5;box-shadow:0 18px 40px #e2486e55;text-decoration:none}
+  .banner b{font-size:1.4rem}
+
+  .ch{padding-block:36px}
+  .card{position:relative;border:1px solid var(--line);border-radius:30px;background:linear-gradient(155deg,#ffffff14,#ffffff06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:clamp(22px,5vw,42px);box-shadow:0 30px 80px #0005;overflow:hidden}
+  .tag{display:inline-flex;gap:8px;align-items:center;color:var(--rose);font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+  .tag span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--rose);color:#2b1a2f;font-size:.72rem;letter-spacing:0}
+  .ch h2{font-size:clamp(2rem,6vw,3rem);line-height:1.04;margin-top:10px;color:#fff6ea}
+  .ch p.sub{color:#ddd3ee;line-height:1.75;margin:10px 0 0;max-width:52ch}
+  .btn{border:0;border-radius:999px;padding:14px 26px;font-weight:700;color:#2a1a33;background:linear-gradient(120deg,var(--gold),var(--rose));box-shadow:0 14px 34px #ff9fb840;transition:transform .2s;text-decoration:none;display:inline-block}
+  .btn:active{transform:scale(.96)}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}}
+
+  /* 1 · la sorpresa */
+  .surprise{border-color:#ff9fb866;background:radial-gradient(80% 70% at 50% 0%,#e2486e33,transparent 70%),linear-gradient(155deg,#ffffff16,#ffffff06)}
+  .surprise .ribbon{position:absolute;right:-46px;top:22px;rotate:38deg;background:var(--red);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;padding:7px 54px;box-shadow:0 6px 16px #0004}
+  .gift{position:relative;width:170px;height:170px;margin:26px auto 4px;border:0;background:none;padding:0;display:block}
+  .gift .box{position:absolute;left:15px;right:15px;bottom:0;height:105px;border-radius:10px;background:linear-gradient(135deg,#ff7aa0,#e2486e);box-shadow:0 20px 40px #0006}
+  .gift .box:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;translate:-50% 0;background:var(--gold)}
+  .gift .lid{position:absolute;left:5px;right:5px;top:38px;height:36px;border-radius:8px;background:linear-gradient(135deg,#ff8fb0,#ea5a80);box-shadow:0 6px 12px #0004;transition:transform .7s cubic-bezier(.3,1.5,.5,1);z-index:2}
+  .gift .lid:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:24px;translate:-50% 0;background:var(--gold)}
+  .gift .bow{position:absolute;left:50%;top:-26px;translate:-50% 0;font-size:2.4rem;line-height:1}
+  .gift:not(.open){animation:wiggle 2.6s ease-in-out infinite}
+  @keyframes wiggle{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}85%{transform:rotate(-3deg)}90%{transform:rotate(2deg)}}
+  .gift.open .lid{transform:translate(30px,-70px) rotate(24deg)}
+  .gift .peek{position:absolute;left:50%;top:60px;translate:-50% 0;font-size:2.4rem;opacity:0;transition:opacity .5s .4s,transform .8s cubic-bezier(.3,1.6,.5,1) .3s;z-index:1}
+  .gift.open .peek{opacity:1;transform:translateY(-34px)}
+  .gmsg{text-align:center;margin-top:14px;min-height:6em}
+  .gmsg b{display:block;font-family:var(--hand);font-weight:400;font-size:clamp(2rem,7vw,2.6rem);color:var(--gold);line-height:1.15}
+  .gmsg p{margin:8px auto 0;max-width:44ch;line-height:1.75;color:#f1e9fb}
+  .gmsg.pop{animation:rise .5s ease both}
+  .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px auto 0;max-width:420px}
+  .cd div{border:1px solid #ff9fb855;border-radius:16px;padding:12px 4px 10px;background:#e2486e1a;text-align:center}
+  .cd b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,7vw,2.3rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+  .cd span{display:block;margin-top:5px;font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffc8d6}
+  .cdl{text-align:center;margin-top:10px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffc8d6}
+
+  /* 2 · contador */
+  .clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+  .clock div{border:1px solid var(--line);border-radius:18px;padding:16px 6px 12px;background:#ffffff0c;text-align:center}
+  .clock b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(2rem,8vw,2.8rem);line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+  .clock span{display:block;margin-top:6px;font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b9aedd}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .facts span{font-size:.78rem;padding:8px 13px;border-radius:999px;background:#ffd58a14;border:1px solid #ffd58a33;color:#ffeac4}
+
+  /* 3 · dos lunas, dos meses */
+  .flips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+  .flip{position:relative;border:0;padding:0;background:none;height:150px;perspective:800px;text-align:center}
+  .flip .in{position:absolute;inset:0;transition:transform .7s cubic-bezier(.3,1.2,.5,1);transform-style:preserve-3d}
+  .flip.on .in{transform:rotateY(180deg)}
+  .flip .f,.flip .k{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-content:center;gap:6px;padding:14px}
+  .flip .f{background:linear-gradient(150deg,#3e2c72,#251b4c);border:1px solid #ffffff22}
+  .flip .f em{font-style:normal;font-size:2.2rem;line-height:1}
+  .flip .f small{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+  .flip .k{transform:rotateY(180deg);background:var(--paper);color:var(--ink);font-family:var(--display);font-style:italic;font-size:1.08rem;line-height:1.35}
+  .flipcnt{text-align:center;margin-top:14px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+
+  /* 4 · la carta */
+  .letter{margin-top:22px;background:var(--paper);color:var(--ink);border-radius:8px;padding:clamp(24px,6vw,46px);box-shadow:0 24px 60px #0007;
+    background-image:repeating-linear-gradient(transparent 0 31px,#f0e4dc 31px 32px);background-position:0 20px;position:relative}
+  .letter:after{content:"2";position:absolute;right:18px;top:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#ff8a8a,#c8233f 60%,#8f1630);color:#ffe6d0;font-family:var(--display);font-weight:700;font-size:1.4rem;box-shadow:0 4px 10px #0004;transform:rotate(-8deg)}
+  .letter .to{font-family:var(--hand);font-size:2.2rem;color:var(--wine);margin:0 0 6px;padding-right:50px}
+  .letter p{margin:0 0 16px;line-height:2}
+  .letter strong{color:var(--wine)}
+  .letter .sign{font-family:var(--hand);font-size:1.9rem;color:var(--wine);text-align:right;margin:0;line-height:1.3}
+  .letter .ps{margin-top:18px;font-size:.92rem;color:var(--muted)}
+  .letter a{color:var(--wine);font-weight:700}
+
+  /* 5 · los que vienen */
+  .next{margin-top:20px;text-align:center}
+  .next b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(4rem,16vw,6rem);line-height:.9;color:var(--gold);text-shadow:0 0 50px #ffd58a66;font-variant-numeric:tabular-nums}
+  .next span{display:block;margin-top:8px;font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lav)}
+  .promises{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+  .promises li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#ffffff0c;border:1px solid var(--line);line-height:1.6;color:#efe7fb}
+  .promises li:before{content:"🌕";flex:none}
+  .travel{display:flex;gap:16px;align-items:center;margin-top:22px;padding:18px 20px;border-radius:22px;text-decoration:none;color:inherit;
+    background:linear-gradient(120deg,#2b6fa8,#3b2a6e 70%);border:1px solid #8ecbff55;box-shadow:0 16px 36px #0005;transition:transform .2s}
+  .travel:hover{transform:translateY(-3px)}
+  .travel i{font-style:normal;font-size:2.4rem}
+  .travel b{display:block;font-family:var(--display);font-size:1.5rem;color:#fff}
+  .travel small{color:#d5ecff;line-height:1.5}
+
+  .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:160;padding:12px 18px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:.85rem;box-shadow:0 14px 34px #0006;opacity:0;transform:translateY(20px);transition:.35s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+  .toast.on{opacity:1;transform:none}
+  footer{text-align:center;padding-block:20px 70px;color:#b8acd3;font-size:.8rem}
+  footer .h{font-family:var(--hand);font-size:1.7rem;color:var(--rose);display:block;margin-bottom:4px}
+  footer a{color:var(--lav)}
+  @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="floaty" id="floaty" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ───────── apertura ───────── -->
+<div class="intro" id="intro" role="dialog" aria-label="Abre tu carta del segundo mes">
+  <button class="skip" id="skip" type="button">Saltar ›</button>
+
+  <div class="stage" id="st1">
+    <div class="to">Para el amorcito de mi vida</div>
+    <p>Una luna por cada mes que llevamos juntos.</p>
+    <div class="twins" id="twins">
+      <button class="tm a" type="button" id="m1" aria-label="Juntar nuestras lunas">13 nov</button>
+      <button class="tm b" type="button" id="m2" aria-label="Juntar nuestras lunas">13 dic</button>
+      <span class="hrt">💗</span>
+    </div>
+    <div class="hint">Toca una luna para juntarlas 🌕🌕</div>
+  </div>
+
+  <div class="stage final" id="st2" hidden>
+    <div class="big2">2<span>meses</span></div>
+    <h2 data-pre="¡Ya casi son dos meses, mi amor!">¡Feliz segundo mes, mi amor!</h2>
+    <p data-pre="Este domingo cumplimos dos lunas llenas juntos, corazón de melón.">Dos lunas llenas juntos, corazón de melón.</p>
+    <span class="gifthint" data-pre="🎁 Y el domingo hay sorpresa">🎁 Y hoy hay sorpresa</span>
+    <button class="btn" id="enter" type="button">Abrir mi cartita 💌</button>
+  </div>
+</div>
+
+<header class="wrap">
+  <span class="date">Domingo 13 de diciembre · nuestro segundo mes</span>
+  <div class="pair" aria-hidden="true"><i></i><i></i></div>
+  <h1>Feliz segundo mes<em>amorcito de mi vida</em></h1>
+  <p class="lead" data-pre="Este domingo cumplimos dos meses desde que me dijiste que sí. Dos lunas llenas, y cada día te amo un poquito más que el anterior.">Hoy cumplimos dos meses desde que me dijiste que sí. Dos lunas llenas, y cada día te amo un poquito más que el anterior.</p>
+  <a class="banner" href="#sorpresa"><b>🎁</b><span>Este domingo te tengo una sorpresa. No es esta cartita: es algo más.</span></a>
+</header>
+
+<main>
+  <section class="ch wrap" id="sorpresa">
+    <div class="card surprise">
+      <span class="ribbon" aria-hidden="true">Sorpresa</span>
+      <span class="tag"><span>1</span>Lo más importante</span>
+      <h2>Te tengo una sorpresa</h2>
+      <p class="sub">Por nuestros dos meses preparé algo especial para ti, y te lo doy <strong>este domingo 13 de diciembre</strong>. No te voy a decir qué es… pero puedes tocar la cajita.</p>
+      <button class="gift" id="gift" type="button" aria-label="Abrir la cajita de la sorpresa">
+        <span class="box"></span><span class="peek">💝</span><span class="lid"><span class="bow">🎀</span></span>
+      </button>
+      <div class="gmsg" id="gmsg" aria-live="polite"><b>¿Qué será?</b><p>Toca la cajita 🎁</p></div>
+      <div class="cd" id="cd" aria-hidden="true">
+        <div><b id="gD">0</b><span>días</span></div><div><b id="gH">0</b><span>horas</span></div>
+        <div><b id="gM">0</b><span>minutos</span></div><div><b id="gS">0</b><span>segundos</span></div>
+      </div>
+      <p class="cdl" id="cdl">para tu sorpresa</p>
+    </div>
+  </section>
+
+  <section class="ch wrap">
+    <div class="card">
+      <span class="tag"><span>2</span>Dos meses contigo</span>
+      <h2>Llevamos juntos…</h2>
+      <p class="sub">Desde el martes 13 de octubre. Este reloj no se detiene, igual que lo que siento por ti.</p>
+      <div class="clock">
+        <div><b id="cD">61</b><span>días</span></div>
+        <div><b id="cH">0</b><span>horas</span></div>
+        <div><b id="cM">0</b><span>minutos</span></div>
+        <div><b id="cS">0</b><span>segundos</span></div>
+      </div>
+      <div class="facts">
+        <span>🌕🌕 2 lunas llenas</span>
+        <span>💌 13 cartitas</span>
+        <span>💐 1 primer ramo para mí</span>
+        <span>📍 1,602 km que no nos ganan</span>
+        <span>🎁 1 sorpresa este domingo</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch wrap">
+    <div class="card">
+      <span class="tag"><span>3</span>Lo que me han dado estos dos meses</span>
+      <h2>Seis cositas que guardo</h2>
+      <p class="sub">Voltea cada tarjeta.</p>
+      <div class="flips" id="flips"></div>
+      <p class="flipcnt" id="flipcnt">0 de 6</p>
+    </div>
+  </section>
+
+  <section class="ch wrap">
+    <div class="card">
+      <span class="tag"><span>4</span>La carta de nuestro segundo mes</span>
+      <h2 data-pre="Lo que te quiero decir en nuestros dos meses">Lo que te quiero decir hoy</h2>
+      <article class="letter">
+        <p class="to">Amorcito de mi vida:</p>
+        <p data-pre="Este domingo cumplimos dos meses. Hace un mes te escribí que quería llegar contigo al segundo, y ya casi estamos ahí: dos lunas llenas, y yo más enamorado de ti que el primer día.">Hoy cumplimos dos meses. Hace uno te escribí que quería llegar contigo al segundo, y aquí estamos: dos lunas llenas, y yo más enamorado de ti que el primer día.</p>
+        <p>Estamos a 1,602 kilómetros, tú en Ciudad Juárez y yo en Tlaxcala, y todavía no nos hemos visto en persona. Aun así <strong>me haces sentir más cerca de ti que de cualquier persona.</strong> Las películas juntos, las videollamadas con nuestros perritos, tus mensajes, tu voz… todo eso me hace sentir que estás aquí conmigo.</p>
+        <p>Este mes me dejaste soñar contigo en grande. Me dijiste que de luna de miel te gustaría que fuéramos a Europa y que nos diéramos un beso en cada lugar bonito, y que también recorriéramos todo México juntos. Desde que me lo dijiste no dejo de imaginarlo, así que te hice <a href="../luna-de-miel/index.html">una cartita para ese sueño</a>.</p>
+        <p>Y como dos meses contigo no se celebran con cualquier cosa, <strong>este domingo te tengo una sorpresa.</strong> No te voy a adelantar nada, solo que la preparé pensando en ti, con todo mi amor, y que espero que te saque la sonrisa más bonita.</p>
+        <p>Gracias por elegirme otra vez este mes. Gracias por tu paciencia, por tus “te amo”, por cuidarme aunque estés cansada de la escuela y del trabajo. Eres valiente, eres dulce, y vas a ser una paramédica increíble.</p>
+        <p><strong>Te amo, corazón de melón.</strong> Feliz segundo mes. Vamos por el tercero, por el primer año, y por todos los besos que nos debemos.</p>
+        <p class="sign">Tu novio que te ama con todo el corazón,<br>Gabriel 🤍</p>
+        <p class="ps">P.D. No se te olvide: domingo. Sorpresa. 🎁</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="ch wrap">
+    <div class="card">
+      <span class="tag"><span>5</span>Por los meses que vienen</span>
+      <h2>Y lo que nos falta</h2>
+      <div class="next"><b id="nxN">31</b><span id="nxL">días para nuestro tercer mes</span></div>
+      <ul class="promises">
+        <li>Prometo seguir eligiéndote todos los días, de cerca o de lejitos.</li>
+        <li>Prometo contar los días para vernos, y hacer que ese día valga cada kilómetro.</li>
+        <li>Prometo darte un beso en cada lugar bonito que conozcamos.</li>
+        <li>Prometo seguir llenando este álbum de cartitas para ti.</li>
+      </ul>
+      <a class="travel" href="../luna-de-miel/index.html"><i>✈️</i><span><b>Un beso en cada lugar bonito</b><small>Nuestra luna de miel por Europa y nuestro viaje por todo México. Ábrela después de esta 💌</small></span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="h">te amo, corazón de melón</span>
+  Hecho para ti el 13 de diciembre de 2026, en nuestro segundo mes.<br><a href="../../index.html">← Volver al álbum</a>
+</footer>
+
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $=id=>document.getElementById(id);
+  const dpr=Math.min(devicePixelRatio||1,2);
+  /* antes del domingo 13 la carta habla en futuro; desde el 13, en presente */
+  const sday=new Date(2026,11,13,0,0,0),before=Date.now()<sday.getTime();
+  if(before)document.querySelectorAll('[data-pre]').forEach(el=>{el.textContent=el.dataset.pre;});
+  const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+  let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600);}
+  function hearts(n=14,set=['💗','🤍','💖','✨','🌕']){if(reduce)return;const box=$('floaty');for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heartp';h.textContent=set[i%set.length];
+    h.style.left=Math.random()*100+'vw';h.style.setProperty('--t',(4+Math.random()*3)+'s');h.style.setProperty('--dx',(Math.random()*120-60)+'px');h.style.setProperty('--s',(14+Math.random()*18)+'px');h.style.animationDelay=Math.random()+'s';box.appendChild(h);setTimeout(()=>h.remove(),9000);}}
+
+  /* cielo */
+  const c=$('sky'),x=c.getContext('2d'),fx=$('fx'),fc=fx.getContext('2d');let stars=[];
+  function size(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+    stars=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:(Math.random()*1.3+.3)*dpr,p:Math.random()*6.3,s:.4+Math.random()*1.4}));
+    fx.width=innerWidth*dpr;fx.height=innerHeight*dpr;fx.style.width=innerWidth+'px';fx.style.height=innerHeight+'px';}
+  function draw(t){x.clearRect(0,0,c.width,c.height);for(const s of stars){x.globalAlpha=reduce?.6:.25+.5*Math.abs(Math.sin(s.p+t/1200*s.s));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill();}if(!reduce)requestAnimationFrame(draw);}
+
+  /* fuegos de corazones */
+  let parts=[],running=false;const cols=['#ff9fb8','#ffd58a','#ff6f91','#fff1e2','#cdbfff','#e2486e'];
+  function heartPath(g,s){g.beginPath();g.moveTo(0,-s*.2);g.bezierCurveTo(0,-s*.55,-s*.5,-s*.55,-s*.5,-s*.2);g.bezierCurveTo(-s*.5,s*.1,0,s*.3,0,s*.5);g.bezierCurveTo(0,s*.3,s*.5,s*.1,s*.5,-s*.2);g.bezierCurveTo(s*.5,-s*.55,0,-s*.55,0,-s*.2);g.closePath();}
+  function burst(px,py,n=60){if(reduce)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(2+Math.random()*6)*dpr;
+      parts.push({x:px*dpr,y:py*dpr,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2*dpr,s:(8+Math.random()*12)*dpr,c:cols[i%cols.length],l:1,r:Math.random()*6,vr:(Math.random()-.5)*.2});}
+    if(!running){running=true;requestAnimationFrame(tick);}}
+  function tick(){fc.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.l>0);
+    for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vx*=.98;p.vy=p.vy*.98+.12*dpr;p.l-=.011;p.r+=p.vr;
+      fc.save();fc.globalAlpha=Math.max(0,p.l);fc.translate(p.x,p.y);fc.rotate(p.r*.3);fc.fillStyle=p.c;heartPath(fc,p.s);fc.fill();fc.restore();}
+    if(parts.length)requestAnimationFrame(tick);else{running=false;fc.clearRect(0,0,fx.width,fx.height);}}
+  size();addEventListener('resize',size);requestAnimationFrame(draw);
+
+  /* apertura */
+  let joined=false;
+  function join(){if(joined)return;joined=true;$('twins').classList.add('join');vib(25);
+    setTimeout(()=>{const r=$('twins').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,50);vib([30,50,30]);},1500);
+    setTimeout(()=>{$('st1').classList.add('fade');setTimeout(()=>{$('st1').hidden=true;$('st2').hidden=false;$('st2').classList.add('show');
+      setTimeout(()=>{burst(innerWidth/2,innerHeight*.33,90);hearts(20);},500);},550);},3300);}
+  function enter(){$('intro').classList.add('gone');document.body.classList.remove('locked');setTimeout(()=>{$('intro').hidden=true;},1200);
+    hearts(26,['💗','🎁','💖','✨','🌕']);setTimeout(()=>burst(innerWidth/2,innerHeight*.3,70),300);toast(before?'Ya casi son dos meses, amorcito 💗 ¡Y el domingo hay sorpresa! 🎁':'Feliz segundo mes, amorcito 💗 ¡Y hoy hay sorpresa! 🎁');}
+  $('m1').addEventListener('click',join);$('m2').addEventListener('click',join);
+  $('enter').addEventListener('click',enter);
+  $('skip').addEventListener('click',()=>{joined=true;enter();});
+  if(reduce){$('st1').hidden=true;$('st2').hidden=false;joined=true;}
+
+  function cdTick(){const ms=sday-Date.now();
+    if(ms<=0){$('cd').hidden=true;$('cdl').textContent='¡Hoy es el día de tu sorpresa! 🎁';$('cdl').style.fontSize='.85rem';return false;}
+    const s=Math.floor(ms/1000);$('gD').textContent=Math.floor(s/86400);$('gH').textContent=Math.floor(s%86400/3600);$('gM').textContent=Math.floor(s%3600/60);$('gS').textContent=s%60;return true;}
+  if(cdTick()){const iv=setInterval(()=>{if(!cdTick())clearInterval(iv);},1000);}
+  const gifts=[
+    ['¡Ey, todavía no! 🙈','La sorpresa de verdad no cabe en esta cajita. Te la doy este domingo, en nuestros dos meses.'],
+    ['Pista: es para ti 💝','Y la preparé pensando en lo mucho que te amo. No te digo más.'],
+    ['Ya casi…','Solo prométeme una cosa: que el domingo vas a estar atenta 🎁'],
+    ['¿Sigues de curiosa? 😄','Me encanta. Pero vas a tener que esperar al domingo, mi amor.']
+  ];let gi=0;
+  $('gift').addEventListener('click',e=>{const g=e.currentTarget;g.classList.add('open');vib([15,40,15]);
+    const today=new Date()>=sday,[t,p]=today?['¡Hoy es el día! 🎁','Hoy cumplimos dos meses y tu sorpresa ya viene en camino. Te amo, corazón de melón.']:gifts[gi%gifts.length];gi++;
+    const m=$('gmsg');m.innerHTML='<b></b><p></p>';m.querySelector('b').textContent=t;m.querySelector('p').textContent=p;m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');
+    const r=g.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,40);hearts(10,['🎁','💝','💗','✨']);
+    setTimeout(()=>g.classList.remove('open'),2600);});
+
+  /* 2 · reloj */
+  const start=new Date(2026,9,13);
+  function clock(){const ms=Math.max(0,Date.now()-start.getTime()),s=Math.floor(ms/1000);
+    $('cD').textContent=Math.floor(s/86400);$('cH').textContent=Math.floor(s%86400/3600);$('cM').textContent=Math.floor(s%3600/60);$('cS').textContent=s%60;}
+  clock();setInterval(clock,1000);
+
+  /* 3 · tarjetas */
+  const things=[
+    ['💐','Tu primer ramo','El primer ramo de flores que me han regalado en mi vida. Fue tuyo.'],
+    ['🎬','Películas juntos','Aunque cada quien en su ciudad, se sienten como en el mismo sillón.'],
+    ['🐾','Mía, Koda y Luna','La videollamada con nuestros perritos. El comité más bonito.'],
+    ['✈️','Tu sueño de Europa','Un beso en cada lugar bonito. Ya lo estoy planeando.'],
+    ['🩺','Tu valentía','Estudiar, trabajar y no rendirte. Vas a ser una paramédica increíble.'],
+    ['🎁','Una sorpresa','La que te voy a dar este domingo. Paciencia, amor 😄']
+  ];
+  const fl=$('flips');let flipped=0;
+  things.forEach(([e,t,b])=>{const btn=document.createElement('button');btn.type='button';btn.className='flip';
+    btn.innerHTML='<span class="in"><span class="f"><em></em><small></small></span><span class="k"></span></span>';
+    btn.querySelector('em').textContent=e;btn.querySelector('small').textContent=t;btn.querySelector('.k').textContent=b;btn.setAttribute('aria-label',t);
+    btn.addEventListener('click',()=>{const first=!btn.dataset.seen;btn.classList.toggle('on');vib(10);
+      if(first){btn.dataset.seen=1;flipped++;$('flipcnt').textContent=flipped+' de '+things.length;
+        if(flipped===things.length){hearts(18);toast('Dos meses llenos de ti 💗');}}});
+    fl.appendChild(btn);});
+
+  /* 5 · tercer mes */
+  const today=new Date();today.setHours(0,0,0,0);
+  const months=[new Date(2026,11,13),new Date(2027,0,13),new Date(2027,1,13),new Date(2027,2,13),new Date(2027,3,13)];
+  const ord=['segundo','tercer','cuarto','quinto','sexto'];
+  let ni=months.findIndex(d=>d>today);if(ni<0)ni=months.length-1;
+  if(today.getTime()===months[0].getTime()){ni=1;}
+  const nl=Math.round((months[ni]-today)/864e5);
+  $('nxN').textContent=nl;$('nxL').textContent=(nl===1?'día':'días')+' para nuestro '+ord[ni]+' mes';
+})();
+</script>
+</body>
+</html>

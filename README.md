@@ -16,3 +16,5 @@ Todas las cartitas que le he hecho a Osma, en un mismo lugar y en orden.
 | 9 nov 2026 | Fue un malentendido, amor 🧶 | `cartas/malentendido` |
 | ★ **13 nov 2026** | **Feliz primer mes, amorcito de mi vida 🌕** | `cartas/primer-mes` |
 | 21 nov 2026 | Cómo me enamoré de ti ☕ | `cartas/como-me-enamore` |
+| ★ **13 dic 2026** | **Feliz segundo mes, amorcito de mi vida 🌕🌕 (¡con sorpresa! 🎁)** | `cartas/segundo-mes` |
+| 13 dic 2026 | Un beso en cada lugar bonito ✈️💋 (luna de miel por Europa y todo México) | `cartas/luna-de-miel` |
