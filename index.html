@@ -64,6 +64,10 @@
   .t13 p.surprise b{color:#fff}
   .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
   .ctas .cta{margin-top:0}
+  .t13.xm{border-color:#ffcf5c88;background:radial-gradient(60% 90% at 12% 50%,#d42e3f55,transparent 65%),radial-gradient(50% 70% at 100% 0%,#1f7a5266,transparent 70%),linear-gradient(135deg,#5e1424,#0f3a30)}
+  .t13.xm .num{font-size:clamp(6rem,17vw,10rem);line-height:1}
+  .t13.xm .num:after{content:none}
+  .t13.xm .num svg{display:block;width:1.05em;height:1.05em}
   .cta.alt{background:linear-gradient(120deg,#8ecbff,#ff98b3);box-shadow:0 14px 34px #8ecbff40}
   @media (max-width:640px){.t13{grid-template-columns:1fr}.t13 .num{font-size:9rem}.t13 .gift-badge{position:static;justify-self:start}}
 
@@ -134,11 +138,25 @@
   <p class="intro">Aquí guardé cada página que te he hecho, en orden, desde la primera cartita de girasoles hasta la de hoy. Para que cuando quieras volver a alguna, esté todo en un mismo lugar.</p>
   <div class="stats">
     <div class="stat"><strong id="days">14</strong><span>días de novios</span></div>
-    <div class="stat"><strong>13</strong><span>cartitas guardadas</span></div>
+    <div class="stat"><strong>14</strong><span>cartitas guardadas</span></div>
     <div class="stat"><strong id="mes">2</strong><span id="meslabel">días para el segundo mes</span></div>
     <div class="stat"><strong>13·10</strong><span>donde empezó todo</span></div>
   </div>
 </header>
+
+<section class="wrap thirteen" aria-labelledby="txm">
+  <div class="t13 xm">
+    <div class="num" aria-hidden="true"><svg viewBox="-60 -60 120 120"><path transform="rotate(30)" d="M0 0C-16-17-15-43 0-58 15-43 16-17 0 0z" fill="#2f9464"/><path transform="rotate(102)" d="M0 0C-16-17-15-43 0-58 15-43 16-17 0 0z" fill="#2f9464"/><path transform="rotate(174)" d="M0 0C-16-17-15-43 0-58 15-43 16-17 0 0z" fill="#2f9464"/><path transform="rotate(246)" d="M0 0C-16-17-15-43 0-58 15-43 16-17 0 0z" fill="#2f9464"/><path transform="rotate(318)" d="M0 0C-16-17-15-43 0-58 15-43 16-17 0 0z" fill="#2f9464"/><path transform="rotate(0)" d="M0 0C-15-16-14-40 0-54 14-40 15-16 0 0z" fill="#b71c30"/><path transform="rotate(60)" d="M0 0C-15-16-14-40 0-54 14-40 15-16 0 0z" fill="#b71c30"/><path transform="rotate(120)" d="M0 0C-15-16-14-40 0-54 14-40 15-16 0 0z" fill="#b71c30"/><path transform="rotate(180)" d="M0 0C-15-16-14-40 0-54 14-40 15-16 0 0z" fill="#b71c30"/><path transform="rotate(240)" d="M0 0C-15-16-14-40 0-54 14-40 15-16 0 0z" fill="#b71c30"/><path transform="rotate(300)" d="M0 0C-15-16-14-40 0-54 14-40 15-16 0 0z" fill="#b71c30"/><path transform="rotate(30)" d="M0 0C-11-11-10-28 0-38 10-28 11-11 0 0z" fill="#e63a4c"/><path transform="rotate(90)" d="M0 0C-11-11-10-28 0-38 10-28 11-11 0 0z" fill="#e63a4c"/><path transform="rotate(150)" d="M0 0C-11-11-10-28 0-38 10-28 11-11 0 0z" fill="#e63a4c"/><path transform="rotate(210)" d="M0 0C-11-11-10-28 0-38 10-28 11-11 0 0z" fill="#e63a4c"/><path transform="rotate(270)" d="M0 0C-11-11-10-28 0-38 10-28 11-11 0 0z" fill="#e63a4c"/><path transform="rotate(330)" d="M0 0C-11-11-10-28 0-38 10-28 11-11 0 0z" fill="#e63a4c"/><g fill="#ffcf5c"><circle r="4.5"/><circle cx="7" cy="2" r="3.4"/><circle cx="-6" cy="4" r="3.4"/><circle cx="1" cy="-7" r="3.4"/></g></svg></div>
+    <div>
+      <span class="eyebrow">Tú, yo y un arbolito</span>
+      <h2 id="txm">Nuestra primera Navidad</h2>
+      <span class="when">24 y 25 de diciembre de 2026</span>
+      <blockquote>“Solo se le dice primera a lo que va a tener muchas más detrás.”<span>Feliz Navidad, corazón de melón</span></blockquote>
+      <p class="surprise"><b>🎁 Tu regalo ya viene en camino.</b> Mientras llega, limpia la ventana, enciende el arbolito y rompe la piñata.</p>
+      <a class="cta" href="cartas/primera-navidad/index.html">Abrir la carta de Navidad →</a>
+    </div>
+  </div>
+</section>
 
 <section class="wrap thirteen" aria-labelledby="t2m">
   <div class="t13 m1 m2">
@@ -382,6 +400,21 @@
           <h3>Un beso en cada lugar bonito</h3>
           <p>Tu pase de abordar, un pasaporte de besos por Europa (París, Venecia, Santorini…), todo México juntos estado por estado y un vale para toda la vida.</p>
           <div class="chips"><span>Europa</span><span>Todo México</span><span>Un beso en cada lugar</span></div>
+        </div>
+        <span class="open">Abrir cartita →</span>
+      </a>
+    </div>
+
+    <div class="item" style="--c:#e63a4c">
+      <span class="node"></span>
+      <div class="date"><small>Cartita 14 · Primera Navidad</small>24 de diciembre</div>
+      <a class="letter" href="cartas/primera-navidad/index.html" style="--c:#e63a4c;--r:-1deg;--g:linear-gradient(135deg,#0f4a37,#8f1a2c 60%,#ffcf5c 150%);--deep:#8f1a2c">
+        <span class="new" data-date="2026-12-24">Nueva</span>
+        <div class="cover" style="color:#fff3d6"><span>🎄</span><span class="tag">Navidad</span></div>
+        <div class="body">
+          <h3>Nuestra primera Navidad</h3>
+          <p>Una ventana empañada, un arbolito que se enciende con nuestros recuerdos, dos medianoches, una piñata de siete deseos, la carta y un regalo que ya viene en camino.</p>
+          <div class="chips"><span>Arbolito</span><span>Piñata</span><span>🎁 En camino</span></div>
         </div>
         <span class="open">Abrir cartita →</span>
       </a>
